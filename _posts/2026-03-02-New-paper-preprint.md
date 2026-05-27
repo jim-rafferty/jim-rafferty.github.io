@@ -1,0 +1,13 @@
+I am very pleased to announce a new paper on the [arxiv](https://arxiv.org/abs/2602.24038)!
+
+Bayesian Profile Regression is a seriously under-appreciated modelling framework, that combines hierarchical regression model with a Dirichlet process mixture model. It allows you to perform hierarchical regression on data where you don't know the groups in advance! 
+
+This is a slightly contrived example, but suppose you have data on children's exam results in school and you want to model that as a function of some measure of socioeconomic status. In a scenario where you have data that naturally clusters, in this example by school, it's really important to model that structure so you don't ignore unobserved effects that you can't easily measure, for example, does school A have a particularly inspirational teacher? Does school B have a teacher that's had a lot of sick leave for these students? If you don't have data on what school the children go to then you're stuck.
+
+If, however, you know the (approximate) latitude and longitude of where the children live, you can put that data into the Dirichlet process mixture model to find clusters, which will be a reasonable approximation for what school the children go to.
+
+You can also flip this interpretation around if you are more interested in the groups themselves than the overall effect of some covariate (as we were in our paper). The goal of the project was to find groups of multiple long-term conditions that coincide, in other words, if people have one high probability disease in a group they are more likely to have another high probability disease in that group. The Bayesian Profile regression framework adds an additional layer, in that the groups are in some sense conditioned on the covariates and the outcome we chose, which in this case was age, sex and socioeconomic deprivation, with mortality as the outcome. 
+
+The groups we found involving cancer were particularly interesting and show the usefulness of the modelling framework. Cancer is not just one disease, and different cancers have very different presentations, progression and prognoses. The model was able to distinguish people with metastatic cancer (cancer that had spread from it's original site) who had cancers that have very limited treatment options and poor prognosis (eg pancreatic cancer) and other cancers with more treatment options (eg prostate cancer). The disease profiles for these two groups looked very similar, with the outcome being the main difference between them. Without taking the outcome into account it's unlikely any modelling framework would have been able to distinguish these groups.
+
+Many thanks to my co-authors on this work, Keith Abrams, Munir Pirmohamed, Mark Davies, Rhiannon Owen.
