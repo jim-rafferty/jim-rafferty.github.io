@@ -18,12 +18,12 @@ The posterior predictive check looks pretty good.
 
 The expected response (ie, the score) for a dancer with all the covariates set to zero, ie in the first week, 1st in the order, at the mean age, Male, white ballroom dance is 19 points. Women get an average of 1.9 points more than men, non-white celebrities an average of 1.2 points more than white celebrities and Latin dances earn 2.2 points less than ballroom dances. There are non-trivial credible intervals around these numbers, of course.
 
-Another quite interesting finding is that the overall scores for each series don't show much of a trend, but the rate of improvement for each series is improving, perhaps because the pro dancers are learning about the specific teaching requirements for the show? Or perhaps because the celebrities are coming in better prepared?
+Another quite interesting finding is that the overall scores for each series don't show much of a trend, but the rate of improvement for each series is getting larger, perhaps because the pro dancers are learning about the specific teaching requirements for the show? Or perhaps because the celebrities are coming in better prepared? The y-axis on the plot below is series, and the x-axis is the latent parameter:
 
 ![forest plot of random intercept and gradient grouped on series](https://raw.githubusercontent.com/jim-rafferty/jim-rafferty.github.io/refs/heads/main/_images/blog_forest.png)
 
 The BBC does not release data on the order of the public vote. Only which couples were in the bottom two following the combined judges scores and public vote. With this information, logistic regression is still a decent choice for a modelling approach. It is _probably_ possible to deterministically adjust out the effect of the judges scores on the dance off probability as I think the BBC has published some information on how that process works, but I simply adjusted for the judges score in the model. Because the people in the dance off will score better as the season goes on, we include a random effect for the week.
 
-Despite getting higher scores from the judges, women are 21% more likely to be in the dance off than men, and non-white celebrities are an astonishing 95% more likely to be in the dance off than white celebrities.
+Despite getting higher scores from the judges, women are 21% more likely to be in the dance off than men, and non-white celebrities are an astonishing 93% more likely to be in the dance off than white celebrities.
 
 You can see the [full analysis here.](https://github.com/jim-rafferty/strictly-regression)
