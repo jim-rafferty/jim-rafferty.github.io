@@ -8,19 +8,20 @@ Strictly Come Dancing is a Saturday night entertainment show that's on at this t
 
 I used multilevel linear regression to model the judges scores, and multilevel logistic regression to model the chance of being in the dance off. Not bad choices you might think, but the big mistake I made was not looking at the distribution of the outcome.
 
-![judges score outcome distribution](https://raw.githubusercontent.com/jim-rafferty/jim-rafferty.github.io/refs/heads/main/_images/blog_outcome.png)
+<img src="https://raw.githubusercontent.com/jim-rafferty/jim-rafferty.github.io/refs/heads/main/_images/blog_outcome.png", alt="judges score outcome distribution">
+
 
 Clearly, this is not going to be modelled well using a normal distribution. I did check to see if the residuals were normally distributed (they were not, but at that point I'd tried one thing and run out of ideas!). At that time I hadn't learned about Bayesian statistics, which makes modelling variables that don't fit the conventional regression models a lot easier. The outcome shown above clearly has a lot of skew, so a reasonable choice of outcome distribution should allow for that. We also have a constrained (more or less) continuous variable here, because the judges scores have a maximum value of 40 - 4 judges each scoring out of 10. Rescaling the scores to the range [0, 1] allows us to use the beta distribution. Beta regression is relatively rare in frequentist framework. I am aware of an R package that does it (link), but I'm using a Bayesian model in Bambi (link) here. The multilevel structure choices I made still make reasonable sense to me - the multilevel group was series, with a random intercept and a random gradient for the week (allowing different series to have different rates of improvement).
 
 The posterior predictive check looks pretty good.
 
-![posterior predictive distribution for judges score model](https://raw.githubusercontent.com/jim-rafferty/jim-rafferty.github.io/refs/heads/main/_images/blog_ppd.png)
+<img src="https://raw.githubusercontent.com/jim-rafferty/jim-rafferty.github.io/refs/heads/main/_images/blog_ppd.png", alt="posterior predictive distribution for judges score model">
 
 The expected response (ie, the score) for a dancer with all the covariates set to zero, ie in the first week, 1st in the order, at the mean age, Male, white ballroom dance is 19 points. Women get an average of 1.9 points more than men, non-white celebrities an average of 1.2 points more than white celebrities and Latin dances earn 2.2 points less than ballroom dances. There are non-trivial credible intervals around these numbers, of course.
 
 Another quite interesting finding is that the overall scores for each series don't show much of a trend, but the rate of improvement for each series is improving, perhaps because the pro dancers are learning about the specific teaching requirements for the show? Or perhaps because the celebrities are coming in better prepared?
 
-![forest plot of random intercept and gradient grouped on series](https://raw.githubusercontent.com/jim-rafferty/jim-rafferty.github.io/refs/heads/main/_images/blog_forest.png)
+<img src="https://raw.githubusercontent.com/jim-rafferty/jim-rafferty.github.io/refs/heads/main/_images/blog_forest.png", alt="forest plot of random intercept and gradient grouped on series">
 
 The BBC does not release data on the order of the public vote. Only which couples were in the bottom two following the combined judges scores and public vote. With this information, logistic regression is still a decent choice for a modelling approach. It is _probably_ possible to deterministically adjust out the effect of the judges scores on the dance off probability as I think the BBC has published some information on how that process works, but I simply adjusted for the judges score in the model. Because the people in the dance off will score better as the season goes on, we include a random effect for the week.
 
